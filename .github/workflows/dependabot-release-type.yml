@@ -12,7 +12,7 @@ name: dependabot-release-type
 #
 # The load-bearing case is the **major**: a CLI major is the strongest signal of a
 # consumer-facing break, so flagging it as a breaking Action release stops a reviewer
-# from shipping it as a silent patch (see docs/design/versioning.md). The human
+# from shipping it as a silent patch (see docs/design/distribution-pipeline.md). The human
 # override is intact — a reviewer who confirms a CLI major changes nothing visible to
 # Action consumers removes the `!` and the label before merging. The minor/patch split
 # is changelog honesty, not a consumer gate (neither is breaking).
@@ -67,7 +67,7 @@ jobs:
               printf '%s\n' \
                 'Auto-flagged as a **major** (breaking) Action release: this PR bumps the wrapped `@rmartz/pr-policy` CLI across a major version.' \
                 '' \
-                'A CLI major is the strongest signal of consumer-facing breakage, so per the [versioning policy](https://github.com/rmartz/pr-policy-action/blob/main/docs/design/versioning.md) the Action release defaults to a **major**. I set the title to `feat(deps)!:` and added the `breaking change` label so the squash-merge cuts a major.' \
+                'A CLI major is the strongest signal of consumer-facing breakage, so per the [versioning policy](https://github.com/rmartz/pr-policy-action/blob/main/docs/design/distribution-pipeline.md#versioning) the Action release defaults to a **major**. I set the title to `feat(deps)!:` and added the `breaking change` label so the squash-merge cuts a major.' \
                 '' \
                 'If you confirm this CLI major changes nothing visible to Action consumers, remove the `!` from the title and the `breaking change` label before merging to cut a patch instead — and note that reasoning here.' \
                 '' \
